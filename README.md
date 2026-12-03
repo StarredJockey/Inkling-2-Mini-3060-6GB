@@ -1,5 +1,13 @@
 # Inkling 2 Mini on RTX 3060 6GB (`llama.cpp`)
 
+## TL;DR
+* **Rig:** RTX 3060 6GB (6144 MB, ~2–5 MB idle) + 32 GB Dual-Channel DDR4 @ 3200 MT/s on CachyOS (`llama.cpp` `1.1.0-dev`, build `12924`).
+* **Model:** `Inkling-2-Mini-APEX-I-Compact` (`blk.6–17` looped 3× per token; non-uniform APEX layer sizes).
+* **Speed vs. Context:** Scaling from **12.25 tok/s at 100k** (4 looped layers on GPU) up to **19.20 tok/s at 16k** (8 looped layers on GPU), with **40k–50k (~16.6–17.0 tok/s)** acting as a balanced sweet spot.
+* **VRAM Wall:** Passing runs used **~5.4–5.7 GB**; pushing more looped layers for a given context caused compute-buffer OOMs (`graph_reserve`).
+* **Watch-outs:** Seen one `????` gibberish collapse (~1k tokens) and occasional wrong answers on longer reasoning chains (>6k tokens).
+* **Up Next:** Multi-run averaging for variance + real **Pi** tool-calling and skills testing.
+
 Exploratory `llama.cpp` benchmarks for **Inkling 2 Mini (`APEX-I-Compact`)** on a 6 GB laptop GPU paired with 32 GB dual-channel DDR4 RAM, adapted from a [Qwen 3.6 35B A3B 6GB VRAM Reddit post](https://www.reddit.com/r/LocalLLaMA/comments/1t2zapy/pushing_a_5yearold_6gb_vram_laptop_to_its_limits/).
 
 ## Hardware & Environment
